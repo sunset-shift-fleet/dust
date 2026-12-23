@@ -41,9 +41,9 @@ public class RenderComponent
 				RenderingContext ctx = emitter.getContext();
 
 				Object root = attr.get(ctx, emitter.getCurrentData());
-				if(root instanceof Emittable emittable)
+				if(root instanceof Emittable)
 				{
-					emitter.emit(emittable);
+					emitter.emit((Emittable) root);
 					return;
 				}
 

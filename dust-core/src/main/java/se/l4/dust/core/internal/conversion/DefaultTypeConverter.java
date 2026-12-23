@@ -328,8 +328,9 @@ public class DefaultTypeConverter
 
 				private int count(NonGenericConversion n)
 				{
-					if(n instanceof CompoundTypeConversion tc)
+					if(n instanceof CompoundTypeConversion)
 					{
+						CompoundTypeConversion tc = (CompoundTypeConversion) n;
 						return count(tc.getIn()) + count(tc.getOut());
 					}
 					else
@@ -478,8 +479,9 @@ public class DefaultTypeConverter
 		@Override
 		public boolean equals(Object obj)
 		{
-			if(obj instanceof CacheKey key)
+			if(obj instanceof CacheKey)
 			{
+				CacheKey key = (CacheKey) obj;
 				return in.equals(key.in) && out.equals(key.out);
 			}
 

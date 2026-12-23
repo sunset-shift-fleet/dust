@@ -84,9 +84,9 @@ public class MergedResourceVariant
 
 	public boolean hasSpecific(ResourceVariant other)
 	{
-		if(other instanceof MergedResourceVariant variant)
+		if(other instanceof MergedResourceVariant)
 		{
-			for(ResourceVariant v : variant.variants)
+			for(ResourceVariant v : ((MergedResourceVariant) other).variants)
 			{
 				if(hasSpecific(v))
 				{

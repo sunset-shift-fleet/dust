@@ -204,9 +204,9 @@ public class ComponentTemplateFragment
 				}
 			}
 
-			if(root instanceof Emittable emittable)
+			if(root instanceof Emittable)
 			{
-				emitter.emit(emittable);
+				emitter.emit((Emittable) root);
 			}
 			else
 			{
@@ -221,9 +221,9 @@ public class ComponentTemplateFragment
 				Integer old = emitterImpl.switchData(template.getRawId(), root);
 
 				Emittable content = scopedBody;
-				Element element = content instanceof Element e
-					? e
-					: (content instanceof WrappedElement we ? we.getElement() : null);
+				Element element = content instanceof Element
+					? (Element) content
+					: (content instanceof WrappedElement ? ((WrappedElement) content).getElement() : null);
 				Integer oldComponent = emitterImpl.switchComponent(template.getRawId(), element);
 
 				DocType docType = template.getDocType();
@@ -471,9 +471,9 @@ public class ComponentTemplateFragment
 			catch(InvocationTargetException e)
 			{
 				Throwable e2 = e.getCause();
-				if(e2 instanceof RuntimeException exception)
+				if(e2 instanceof RuntimeException)
 				{
-					throw exception;
+					throw (RuntimeException) e2;
 				}
 
 				throw new TemplateException("Unable to invoke method " + method
@@ -615,9 +615,9 @@ public class ComponentTemplateFragment
 		{
 			for(Annotation a : annotations)
 			{
-				if(a instanceof TemplateParam param)
+				if(a instanceof TemplateParam)
 				{
-					return param.value();
+					return ((TemplateParam) a).value();
 				}
 			}
 

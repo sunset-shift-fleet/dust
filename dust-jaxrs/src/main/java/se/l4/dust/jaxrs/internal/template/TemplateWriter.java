@@ -89,9 +89,9 @@ public class TemplateWriter
 		throws IOException, WebApplicationException
 	{
 		RenderingContext context = (RenderingContext) ctx.get();
-		if(context instanceof WebRenderingContext renderingContext)
+		if(context instanceof WebRenderingContext)
 		{
-			renderingContext.setup(requests.get());
+			((WebRenderingContext) context).setup(requests.get());
 		}
 
 		ParsedTemplate template = cache.getTemplate(context, type);

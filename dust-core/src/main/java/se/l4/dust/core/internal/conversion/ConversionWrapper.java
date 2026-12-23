@@ -35,8 +35,9 @@ public class ConversionWrapper<I, O>
 		Type[] genericInterfaces = c.getGenericInterfaces();
 		for(Type t : genericInterfaces)
 		{
-			if(t instanceof ParameterizedType pt)
+			if(t instanceof ParameterizedType)
 			{
+				ParameterizedType pt = (ParameterizedType) t;
 				if(pt.getRawType() == Conversion.class)
 				{
 					// This is the conversion
@@ -61,16 +62,17 @@ public class ConversionWrapper<I, O>
 
 	private Class<?> findClass(Conversion<I, O> conversion, Type type)
 	{
-		if(type instanceof Class class1)
+		if(type instanceof Class)
 		{
-			return class1;
+			return (Class) type;
 		}
-		else if(type instanceof ParameterizedType parameterizedType)
+		else if(type instanceof ParameterizedType)
 		{
-			return (Class) parameterizedType.getRawType();
+			return (Class) ((ParameterizedType) type).getRawType();
 		}
-		else if(type instanceof WildcardType wc)
+		else if(type instanceof WildcardType)
 		{
+			WildcardType wc = (WildcardType) type;
 			Type[] lowerBounds = wc.getLowerBounds();
 			if(lowerBounds.length == 0)
 			{

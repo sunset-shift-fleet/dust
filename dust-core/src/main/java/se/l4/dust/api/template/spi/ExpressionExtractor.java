@@ -101,9 +101,9 @@ public class ExpressionExtractor
 						try
 						{
 							Value<?> v = builder.createDynamicContent(buffer.toString());
-							if(v instanceof ExpressionDebugger debugger)
+							if(v instanceof ExpressionDebugger)
 							{
-								debugger.withDebugInfo(source, currentExpressionStartLine, currentExpressionStart);
+								((ExpressionDebugger) v).withDebugInfo(source, currentExpressionStartLine, currentExpressionStart);
 							}
 							content.add(v);
 						}

@@ -114,9 +114,9 @@ public class DustFilter
 			{
 				RenderingContext context = contexts.get();
 				Scopes.setActiveContext(context);
-				if(context instanceof WebRenderingContext renderingContext)
+				if(context instanceof WebRenderingContext)
 				{
-					renderingContext.setup((HttpServletRequest) request);
+					((WebRenderingContext) context).setup((HttpServletRequest) request);
 				}
 
 				WebScopes.init((HttpServletRequest) request, (HttpServletResponse) response);

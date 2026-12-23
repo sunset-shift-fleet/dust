@@ -321,13 +321,13 @@ public class ExpressionParser
 					Node child = createNode(tree.getChild(0));
 
 					// Optimization for static numbers
-					if(child instanceof LongNode node1)
+					if(child instanceof LongNode)
 					{
-						return new LongNode(line, position, - node1.getValue());
+						return new LongNode(line, position, - ((LongNode) child).getValue());
 					}
-					else if(child instanceof DoubleNode node)
+					else if(child instanceof DoubleNode)
 					{
-						return new DoubleNode(line, position, - node.getValue());
+						return new DoubleNode(line, position, - ((DoubleNode) child).getValue());
 					}
 
 					return new SignNode(line, position, true, child);
@@ -390,8 +390,9 @@ public class ExpressionParser
 	private static void reportLexerError(String source, RecognitionException e)
 	{
 		String msg;
-		if(e instanceof MismatchedTokenException mte)
+		if(e instanceof MismatchedTokenException)
 		{
+			MismatchedTokenException mte = (MismatchedTokenException) e;
 			msg = "Mismatched character, got " + toDisplay(e.c) + " but expected " + toDisplay(mte.expecting);
 		}
 		else if(e instanceof NoViableAltException)
@@ -402,16 +403,19 @@ public class ExpressionParser
 		{
 			msg = "No viable continuation at character " + toDisplay(e.c);
 		}
-		else if(e instanceof MismatchedNotSetException mse)
+		else if(e instanceof MismatchedNotSetException)
 		{
+			MismatchedNotSetException mse = (MismatchedNotSetException) e;
 			msg = "Mismatched character, got " + toDisplay(e.c) + " but expected " + mse.expecting;
 		}
-		else if(e instanceof MismatchedSetException mse)
+		else if(e instanceof MismatchedSetException)
 		{
+			MismatchedSetException mse = (MismatchedSetException) e;
 			msg = "Mismatched character, got " + toDisplay(e.c) + " but expected " + mse.expecting;
 		}
-		else if(e instanceof MismatchedRangeException mre)
+		else if(e instanceof MismatchedRangeException)
 		{
+			MismatchedRangeException mre = (MismatchedRangeException) e;
 			msg = "Mismatched character, got " + toDisplay(e.c) + " but expected something in range " + toDisplay(mre.a) + ".." + toDisplay(mre.b);
 		}
 		else
@@ -432,8 +436,9 @@ public class ExpressionParser
 		StringBuilder builder = new StringBuilder();
 		Token token = e.token;
 
-		if(e instanceof NoViableAltException v)
+		if(e instanceof NoViableAltException)
 		{
+			NoViableAltException v = (NoViableAltException) e;
 
 			builder.append("Invalid continuation of ");
 			token = findLastKnown(tokens, token);
@@ -441,8 +446,9 @@ public class ExpressionParser
 
 			outputAlternatives(builder, token);
 		}
-		else if(e instanceof MissingTokenException mte)
+		else if(e instanceof MissingTokenException)
 		{
+			MissingTokenException mte = (MissingTokenException)e;
 
 			builder.append("Invalid continuation of ");
 			builder.append(getReadableName(token));
@@ -459,8 +465,9 @@ public class ExpressionParser
 
 			outputAlternatives(builder, token);
 		}
-		else if(e instanceof UnwantedTokenException uw)
+		else if(e instanceof UnwantedTokenException)
 		{
+			UnwantedTokenException uw = (UnwantedTokenException) e;
 			builder.append("Dangling ");
 			builder.append(getReadableName(token.getType()));
 
@@ -476,8 +483,9 @@ public class ExpressionParser
 
 			outputAlternatives(builder, findLastKnown(tokens, token));
 		}
-		else if(e instanceof MismatchedTokenException me)
+		else if(e instanceof MismatchedTokenException)
 		{
+			MismatchedTokenException me = (MismatchedTokenException) e;
 
 			if(token == null)
 			{

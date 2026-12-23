@@ -48,8 +48,9 @@ public class TemplateException
 
 	public TemplateException withDebugInfo(Object o)
 	{
-		if(o instanceof Content c)
+		if(o instanceof Content)
 		{
+			Content c = (Content) o;
 			if(c.getDebugSource() != null)
 			{
 				return withDebugInfo(c.getDebugSource().toString(), c.getLine(), c.getColumn());

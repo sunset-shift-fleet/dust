@@ -43,6 +43,8 @@
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<resteasy-version>3.1.4.Final</resteasy-version>
 		<crayon-version>0.7</crayon-version>
+		<!-- Guice (via crayon-core) bundles an old cglib that needs java.lang opened on 17 -->
+		<argLine>--add-opens java.base/java.lang=ALL-UNNAMED</argLine>
 	</properties>
 
 	<dependencyManagement>

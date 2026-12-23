@@ -60,8 +60,8 @@ public class AssetEncounterImpl
 	@Override
 	public List<Resource> getResources()
 	{
-		return in instanceof MergedResource mr
-			? Arrays.asList(mr.getResources())
+		return in instanceof MergedResource
+			? Arrays.asList(((MergedResource) in).getResources())
 			: Collections.singletonList(in);
 	}
 

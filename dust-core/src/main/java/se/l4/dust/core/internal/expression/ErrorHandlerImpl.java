@@ -41,11 +41,11 @@ public class ErrorHandlerImpl
 	public ExpressionException error(Node node, Throwable cause)
 	{
 		String message;
-		if(cause instanceof ExpressionException exception)
+		if(cause instanceof ExpressionException)
 		{
-			if(exception.hasSource())
+			if(((ExpressionException) cause).hasSource())
 			{
-				throw exception;
+				throw (ExpressionException) cause;
 			}
 
 			message = cause.getMessage();

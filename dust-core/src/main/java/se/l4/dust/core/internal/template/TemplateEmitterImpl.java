@@ -188,9 +188,9 @@ public class TemplateEmitterImpl
 	@Override
 	public Emittable getParameter(String name)
 	{
-		if(currentComponent instanceof Element element)
+		if(currentComponent instanceof Element)
 		{
-			return element.getParameter(name);
+			return ((Element) currentComponent).getParameter(name);
 		}
 
 		return null;
@@ -206,9 +206,9 @@ public class TemplateEmitterImpl
 		}
 		catch(Exception e)
 		{
-			if(e instanceof TemplateException exception)
+			if(e instanceof TemplateException)
 			{
-				throw exception.withDebugInfo(c);
+				throw ((TemplateException) e).withDebugInfo(c);
 			}
 
 			throw new TemplateException(e.getMessage(), e).withDebugInfo(c);
@@ -230,9 +230,9 @@ public class TemplateEmitterImpl
 		}
 		catch(Exception e)
 		{
-			if(e instanceof TemplateException exception)
+			if(e instanceof TemplateException)
 			{
-				throw exception.withDebugInfo(emittables[i]);
+				throw ((TemplateException) e).withDebugInfo(emittables[i]);
 			}
 
 			throw new TemplateException(e.getMessage(), e).withDebugInfo(emittables[i]);

@@ -155,7 +155,7 @@ public class ExpressionCompiler
 			impl.setBody("return " + root.supportsSet() + ";");
 			type.addMethod(impl);
 
-			Class<? extends Expression> c = type.toClass(isProtected(context) ? ExpressionCompiler.class : context).asSubclass(Expression.class);
+			Class<? extends Expression> c = type.toClass();
 
 			Constructor<? extends Expression> ct = c.getConstructor(typed);
 			return ct.newInstance(values);

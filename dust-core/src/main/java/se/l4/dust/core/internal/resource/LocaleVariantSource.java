@@ -25,8 +25,9 @@ public class LocaleVariantSource
 	public List<ResourceVariant> getVariants(Context ctx)
 	{
 		Object value = ctx.getValue(ResourceVariant.LOCALE);
-		if(value instanceof Locale locale)
+		if(value instanceof Locale)
 		{
+			Locale locale = (Locale) value;
 
 			List<ResourceVariant> result = new ArrayList<>(3);
 

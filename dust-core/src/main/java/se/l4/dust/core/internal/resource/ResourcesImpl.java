@@ -63,13 +63,14 @@ public class ResourcesImpl
 	public Resource locate(ResourceLocation location)
 		throws IOException
 	{
-		if(location instanceof NamespaceLocation nl)
+		if(location instanceof NamespaceLocation)
 		{
+			NamespaceLocation nl = (NamespaceLocation) location;
 			return locate(nl.getNamespace().getUri(), nl.getName());
 		}
-		else if(location instanceof UrlLocation urlLocation)
+		else if(location instanceof UrlLocation)
 		{
-			return locate(urlLocation.getUrl());
+			return locate(((UrlLocation) location).getUrl());
 		}
 
 		return null;

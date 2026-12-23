@@ -87,9 +87,9 @@ public class ConstantInvoker
 				return String.valueOf(((Number) value).doubleValue());
 			}
 		}
-		else if(value instanceof Boolean boolean1)
+		else if(value instanceof Boolean)
 		{
-			return String.valueOf(boolean1.booleanValue());
+			return String.valueOf(((Boolean) value).booleanValue());
 		}
 		else
 		{

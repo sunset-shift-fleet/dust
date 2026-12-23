@@ -161,43 +161,47 @@ public class ExpressionResolver
 
 	private Invoker resolve0(EncounterImpl encounter, Node node, Class<?> root, Class<?> context, ResolvedType typeContext, Invoker left)
 	{
-		if(node instanceof IdentifierNode identifierNode)
+		if(node instanceof IdentifierNode)
 		{
-			return resolveIdentifier(encounter, identifierNode, context, typeContext, left);
+			return resolveIdentifier(encounter, (IdentifierNode) node, context, typeContext, left);
 		}
-		else if(node instanceof ChainNode chain)
+		else if(node instanceof ChainNode)
 		{
+			// Resolve a chain of other nodes
+			ChainNode chain = (ChainNode) node;
 
 			Invoker leftInvoker = resolve0(encounter, chain.getLeft(), root, context, typeContext, left);
 			Invoker rightInvoker = resolve(encounter, chain.getRight(), root, leftInvoker.getReturnClass(), leftInvoker.getReturnType(), leftInvoker);
-			if(rightInvoker instanceof DynamicPropertyInvoker invoker1 && ! invoker1.getProperty().needsContext())
+			if(rightInvoker instanceof DynamicPropertyInvoker && ! ((DynamicPropertyInvoker) rightInvoker).getProperty().needsContext())
 			{
 				return rightInvoker;
 			}
-			else if(rightInvoker instanceof DynamicMethodInvoker invoker && ! invoker.getMethod().needsContext())
+			else if(rightInvoker instanceof DynamicMethodInvoker && ! ((DynamicMethodInvoker) rightInvoker).getMethod().needsContext())
 			{
 				return rightInvoker;
 			}
 
 			return new ChainInvoker(node, leftInvoker, rightInvoker);
 		}
-		else if(node instanceof LongNode longNode)
+		else if(node instanceof LongNode)
 		{
 			// Longs are treated as simple constants
-			return new ConstantInvoker(node, longNode.getValue());
+			return new ConstantInvoker(node, ((LongNode) node).getValue());
 		}
-		else if(node instanceof DoubleNode doubleNode)
+		else if(node instanceof DoubleNode)
 		{
 			// Doubles are treated as simple constants
-			return new ConstantInvoker(node, doubleNode.getValue());
+			return new ConstantInvoker(node, ((DoubleNode) node).getValue());
 		}
-		else if(node instanceof StringNode stringNode)
+		else if(node instanceof StringNode)
 		{
 			// Strings are also just constants
-			return new ConstantInvoker(node, stringNode.getValue());
+			return new ConstantInvoker(node, ((StringNode) node).getValue());
 		}
-		else if(node instanceof KeywordNode kw)
+		else if(node instanceof KeywordNode)
 		{
+			// Keywords may be constants or the special this invoker
+			KeywordNode kw = (KeywordNode) node;
 			switch(kw.getType())
 			{
 				case FALSE:
@@ -210,8 +214,10 @@ public class ExpressionResolver
 					return new ThisInvoker(node, root);
 			}
 		}
-		else if(node instanceof NegateNode nn)
+		else if(node instanceof NegateNode)
 		{
+			// Resolve the wrapped node and optionally convert
+			NegateNode nn = (NegateNode) node;
 			Invoker invoker = resolveFromRoot(encounter, nn.getNode(), root);
 
 			if(! isBoolean(invoker.getReturnClass()))
@@ -311,8 +317,9 @@ public class ExpressionResolver
 
 			return new NumericComparisonInvoker(node, leftInvoker, rightInvoker);
 		}
-		else if(node instanceof TernaryNode tn)
+		else if(node instanceof TernaryNode)
 		{
+			TernaryNode tn = (TernaryNode) node;
 			Invoker test = resolveFromRoot(encounter, tn.getTest(), root);
 			Invoker ternaryLeft = resolveFromRoot(encounter, tn.getLeft(), root);
 			Invoker ternaryRight = tn.getRight() == null ? null : resolveFromRoot(encounter, tn.getRight(), root);
@@ -324,8 +331,9 @@ public class ExpressionResolver
 
 			return new TernaryInvoker(node, test, ternaryLeft, ternaryRight);
 		}
-		else if(node instanceof InvokeNode in)
+		else if(node instanceof InvokeNode)
 		{
+			InvokeNode in = (InvokeNode) node;
 			IdentifierNode id = in.getId();
 
 			// Create the parameters first
@@ -388,8 +396,9 @@ public class ExpressionResolver
 				return resolveMethod(node, id, actualParams, context, typeContext);
 			}
 		}
-		else if(node instanceof AddNode an)
+		else if(node instanceof AddNode)
 		{
+			AddNode an = (AddNode) node;
 			Invoker addLeft = resolveFromRoot(encounter, an.getLeft(), root);
 			Invoker addRight = resolveFromRoot(encounter, an.getRight(), root);
 
@@ -425,8 +434,9 @@ public class ExpressionResolver
 
 			return new NumericOperationInvoker(node, nodeLeft, nodeRight, floatingPoint);
 		}
-		else if(node instanceof IndexNode index)
+		else if(node instanceof IndexNode)
 		{
+			IndexNode index = (IndexNode) node;
 
 			// Resolve the left node (will become part of the chain)
 			Invoker indexLeft = resolve(encounter, index.getLeft(), root, context, typeContext, null);
@@ -481,8 +491,9 @@ public class ExpressionResolver
 
 			return indexLeft;
 		}
-		else if(node instanceof ArrayNode array)
+		else if(node instanceof ArrayNode)
 		{
+			ArrayNode array = (ArrayNode) node;
 			Node[] nodes = array.getValues();
 
 			Invoker[] invokers = new Invoker[nodes.length];
@@ -682,13 +693,13 @@ public class ExpressionResolver
 
 	private DynamicProperty findProperty(Invoker left)
 	{
-		if(left instanceof ChainInvoker invoker1)
+		if(left instanceof ChainInvoker)
 		{
-			return findProperty(invoker1.getRight());
+			return findProperty(((ChainInvoker) left).getRight());
 		}
-		else if(left instanceof DynamicPropertyInvoker invoker)
+		else if(left instanceof DynamicPropertyInvoker)
 		{
-			return invoker.getProperty();
+			return ((DynamicPropertyInvoker) left).getProperty();
 		}
 
 		return null;
