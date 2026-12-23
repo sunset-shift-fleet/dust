@@ -304,9 +304,9 @@ public class ResourceVariantManagerImpl
 		{
 			return urlCallback;
 		}
-		else if(location instanceof NamespaceLocation)
+		else if(location instanceof NamespaceLocation namespaceLocation)
 		{
-			return new NamespaceCallback(((NamespaceLocation) location).getNamespace());
+			return new NamespaceCallback(namespaceLocation.getNamespace());
 		}
 		else
 		{
@@ -316,13 +316,13 @@ public class ResourceVariantManagerImpl
 
 	private String getInitialName(ResourceLocation location)
 	{
-		if(location instanceof UrlLocation)
+		if(location instanceof UrlLocation urlLocation)
 		{
-			return ((UrlLocation) location).getUrl().toString();
+			return urlLocation.getUrl().toString();
 		}
-		else if(location instanceof NamespaceLocation)
+		else if(location instanceof NamespaceLocation namespaceLocation)
 		{
-			return ((NamespaceLocation) location).getName();
+			return namespaceLocation.getName();
 		}
 		else
 		{

@@ -22,9 +22,8 @@ public class Generics
 
 	public static Type[] findParameterTypes(Type type)
 	{
-		if(type instanceof ParameterizedType)
+		if(type instanceof ParameterizedType pt)
 		{
-			ParameterizedType pt = (ParameterizedType) type;
 			return pt.getActualTypeArguments();
 		}
 		else
@@ -42,17 +41,16 @@ public class Generics
 	 */
 	public static Class<?> findClass(Object root, Type type)
 	{
-		if(type instanceof Class)
+		if(type instanceof Class class1)
 		{
-			return (Class) type;
+			return class1;
 		}
-		else if(type instanceof ParameterizedType)
+		else if(type instanceof ParameterizedType parameterizedType)
 		{
-			return (Class) ((ParameterizedType) type).getRawType();
+			return (Class) parameterizedType.getRawType();
 		}
-		else if(type instanceof WildcardType)
+		else if(type instanceof WildcardType wc)
 		{
-			WildcardType wc = (WildcardType) type;
 			Type[] lowerBounds = wc.getLowerBounds();
 			if(lowerBounds.length == 0)
 			{
@@ -62,9 +60,9 @@ public class Generics
 
 			return findClass(root, lowerBounds[0]);
 		}
-		else if(type instanceof GenericArrayType)
+		else if(type instanceof GenericArrayType arrayType)
 		{
-			Class c = findClass(root, ((GenericArrayType) type).getGenericComponentType());
+			Class c = findClass(root, arrayType.getGenericComponentType());
 			return Array.newInstance(c, 0).getClass();
 		}
 

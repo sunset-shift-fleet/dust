@@ -26,9 +26,9 @@ public class ExpressionWithContext
 	private Object getActualContext(Context ctx, Object root)
 	{
 		Object context = this.context;
-		if(context instanceof Value)
+		if(context instanceof Value value)
 		{
-			context = ((Value) context).get(ctx, root);
+			context = value.get(ctx, root);
 		}
 
 		// TODO: Support for more types?

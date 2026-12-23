@@ -71,13 +71,13 @@ public class ExpressionsImpl
 	@Override
 	public Class<?> resolveType(Object context)
 	{
-		if(context instanceof Class)
+		if(context instanceof Class class1)
 		{
-			return (Class) context;
+			return class1;
 		}
-		else if(context instanceof Value)
+		else if(context instanceof Value value)
 		{
-			return ((Value) context).getType();
+			return value.getType();
 		}
 		else
 		{

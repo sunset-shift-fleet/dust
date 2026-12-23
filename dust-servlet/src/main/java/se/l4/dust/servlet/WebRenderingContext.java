@@ -45,9 +45,9 @@ public class WebRenderingContext
 	@Override
 	public URI resolveURI(Object object)
 	{
-		if(object instanceof Asset)
+		if(object instanceof Asset asset)
 		{
-			return resolveAsset((Asset) object);
+			return resolveAsset(asset);
 		}
 
 		return null;

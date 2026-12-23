@@ -663,14 +663,13 @@ public class AssetsImpl
 		private void maybeReload(Resource resource)
 			throws IOException
 		{
-			if(resource instanceof MergedResource)
+			if(resource instanceof MergedResource merged)
 			{
-				MergedResource merged = (MergedResource) resource;
 				for(Resource r : merged.getResources())
 				{
-					if(r instanceof ReloadingResource)
+					if(r instanceof ReloadingResource reloadingResource)
 					{
-						((ReloadingResource) r).maybeReload();
+						reloadingResource.maybeReload();
 					}
 					else if (r instanceof MergedResource)
 					{

@@ -54,9 +54,8 @@ public class AssetException
 			return super.getMessage();
 		}
 
-		if(location instanceof NamespaceLocation)
+		if(location instanceof NamespaceLocation nl)
 		{
-			NamespaceLocation nl = (NamespaceLocation) location;
 			return nl.getName() + " in " + nl.getNamespace().getUri() + ": " + super.getMessage();
 		}
 		else if(location instanceof UrlLocation)

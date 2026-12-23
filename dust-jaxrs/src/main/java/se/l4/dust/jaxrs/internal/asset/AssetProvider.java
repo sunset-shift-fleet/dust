@@ -66,9 +66,8 @@ public class AssetProvider
 			@PathParam("path") String path)
 	{
 		Object result = serve(prefix, path, null);
-		if(result instanceof Asset)
+		if(result instanceof Asset asset)
 		{
-			Asset asset = (Asset) result;
 			Resource resource = asset.getResource();
 
 			return Response.ok()

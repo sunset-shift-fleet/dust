@@ -38,9 +38,9 @@ public class ErrorCollector
 	{
 		for(int i=0, n=params.length; i<n; i++)
 		{
-			if(params[i] instanceof Throwable)
+			if(params[i] instanceof Throwable throwable)
 			{
-				params[i] = ((Throwable) params[i]).getMessage();
+				params[i] = throwable.getMessage();
 			}
 		}
 

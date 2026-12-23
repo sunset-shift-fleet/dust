@@ -14,6 +14,13 @@
 
 
 	<dependencies>
+		<!-- Raised: Guice from crayon bundles old cglib that fails on Java 17 -->
+		<dependency>
+			<groupId>com.google.inject</groupId>
+			<artifactId>guice</artifactId>
+			<version>5.1.0</version>
+		</dependency>
+
 		<dependency>
 			<groupId>se.l4.crayon</groupId>
 			<artifactId>crayon-core</artifactId>
@@ -24,6 +31,11 @@
 			<groupId>com.google.guava</groupId>
 			<artifactId>guava</artifactId>
 			<version>23.1-jre</version>
+		</dependency>
+		<dependency>
+			<groupId>jakarta.inject</groupId>
+			<artifactId>jakarta.inject-api</artifactId>
+			<version>1.0.3</version>
 		</dependency>
 
 		<dependency>
@@ -69,7 +81,7 @@
 		<dependency>
 			<groupId>org.javassist</groupId>
 			<artifactId>javassist</artifactId>
-			<version>3.21.0-GA</version>
+			<version>3.28.0-GA</version>
 		</dependency>
 	
 		<dependency>
